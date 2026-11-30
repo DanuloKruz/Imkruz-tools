@@ -1,0 +1,257 @@
+{
+  "schema": 1,
+  "hub": {
+    "name": "imkruz Hub",
+    "version": "0.2.0",
+    "feed": "https://raw.githubusercontent.com/DanuloKruz/Imkruz-tools/main/"
+  },
+  "categories": [
+    {
+      "id": "text",
+      "name": "Текст",
+      "shell": "bear-text",
+      "about": "Субтитры и оформление текста в одной панели",
+      "title": {
+        "en": "Text",
+        "ru": "Текст",
+        "uk": "Текст",
+        "pl": "Tekst"
+      }
+    },
+    {
+      "id": "audio",
+      "name": "Звук",
+      "status": "planned",
+      "title": {
+        "en": "Audio",
+        "ru": "Звук",
+        "uk": "Звук",
+        "pl": "Dźwięk"
+      }
+    }
+  ],
+  "packages": [
+    {
+      "id": "subbear",
+      "name": "imkruz Subs",
+      "category": "text",
+      "kind": "cep",
+      "status": "available",
+      "version": "2.1.0",
+      "hosts": [
+        "PPRO",
+        "AEFT"
+      ],
+      "about": "Субтитры: распознавание речи, нарезка, мат и правка",
+      "source": {
+        "type": "zip",
+        "url": "https://raw.githubusercontent.com/DanuloKruz/Imkruz-tools/main/packages/subbear/subbear-2.1.0.zip",
+        "sha256": "316e6e0873e247b37c692fa6a6e817693e6fd403e25a88a1ea0d8fd8bab73aad"
+      },
+      "install_dir": "${CEP_EXT}/SubBear",
+      "requires": [
+        "cep-debug",
+        "autosubs"
+      ],
+      "steps": [
+        {
+          "op": "fonts",
+          "from": "${PKG_SRC}/fonts",
+          "prefix": "SubBear"
+        },
+        {
+          "op": "config",
+          "set": {
+            "subbear.version": "${PKG_VERSION}",
+            "subbear.dir": "${PKG_DIR}"
+          }
+        }
+      ],
+      "note": "Пока отдельная панель. После разделения станет модулем imkruz Text.",
+      "store": {
+        "adobe_name": "Subtitles — imkruz",
+        "size_mb": 160,
+        "preview": "subs",
+        "title": {
+          "en": "Subtitles",
+          "ru": "Субтитры",
+          "uk": "Субтитри",
+          "pl": "Napisy"
+        },
+        "short": {
+          "en": "Recognises speech on your GPU and places styled subtitles on the timeline",
+          "ru": "Распознаёт речь на твоей видеокарте и ставит готовые сабы на таймлайн",
+          "uk": "Розпізнає мову на твоїй відеокарті й ставить готові субтитри на таймлайн",
+          "pl": "Rozpoznaje mowę na Twojej karcie graficznej i wstawia gotowe napisy na oś czasu"
+        },
+        "features": {
+          "en": [
+            "Local speech recognition, no internet after install",
+            "Smart line splitting: no stray words, no subtitles over silence",
+            "Styles you can move without breaking the animation",
+            "Profanity finder with red markers, beep or text censor",
+            "Edit text right in the panel before placing"
+          ],
+          "ru": [
+            "Распознавание речи прямо на ПК, интернет нужен только для установки",
+            "Умная нарезка: без висящих слов и без сабов в тишине",
+            "Стили, которые можно двигать, не ломая анимацию",
+            "Поиск мата: красные маркеры, запикивание или цензура в тексте",
+            "Правка текста прямо в панели перед вставкой"
+          ],
+          "uk": [
+            "Розпізнавання мови прямо на ПК, інтернет потрібен лише для встановлення",
+            "Розумна нарізка: без зайвих слів і без субтитрів у тиші",
+            "Стилі, які можна рухати, не ламаючи анімацію",
+            "Пошук лайки: червоні маркери, запікування або цензура в тексті",
+            "Редагування тексту прямо в панелі перед вставкою"
+          ],
+          "pl": [
+            "Rozpoznawanie mowy lokalnie, internet tylko do instalacji",
+            "Inteligentny podział: bez wiszących słów i bez napisów w ciszy",
+            "Style, które można przesuwać bez psucia animacji",
+            "Wyszukiwanie przekleństw: czerwone znaczniki, pikanie lub cenzura w tekście",
+            "Edycja tekstu w panelu przed wstawieniem"
+          ]
+        },
+        "optional": [
+          "Sapphire",
+          "Deep Glow 2"
+        ],
+        "gpu": {
+          "en": "NVIDIA GPU recommended, works on CPU too",
+          "ru": "Желательна видеокарта NVIDIA, работает и на процессоре",
+          "uk": "Бажано відеокарту NVIDIA, працює й на процесорі",
+          "pl": "Zalecana karta NVIDIA, działa też na procesorze"
+        },
+        "changelog": [
+          {
+            "version": "2.1.0",
+            "notes": {
+              "en": "Premiere and After Effects 2020–2027, profanity finder, one-click setup",
+              "ru": "Premiere и After Effects 2020–2027, поиск мата, установка в один клик",
+              "uk": "Premiere та After Effects 2020–2027, пошук лайки, встановлення в один клік",
+              "pl": "Premiere i After Effects 2020–2027, wyszukiwanie przekleństw, instalacja jednym kliknięciem"
+            }
+          },
+          {
+            "version": "2.0.0",
+            "notes": {
+              "en": "AutoSubs engine, compact panel, 17 styles",
+              "ru": "Движок AutoSubs, компактная панель, 17 стилей",
+              "uk": "Рушій AutoSubs, компактна панель, 17 стилів",
+              "pl": "Silnik AutoSubs, kompaktowy panel, 17 stylów"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "bear-text",
+      "name": "imkruz Text",
+      "category": "text",
+      "kind": "shell",
+      "status": "planned",
+      "version": "0.1.0",
+      "hosts": [
+        "PPRO",
+        "AEFT"
+      ],
+      "about": "Одна панель для модулей категории «Текст»",
+      "install_dir": "${CEP_EXT}/BearText",
+      "requires": [
+        "cep-debug"
+      ],
+      "store": {
+        "adobe_name": "Text — imkruz",
+        "preview": "panel",
+        "title": {
+          "en": "Text panel",
+          "ru": "Панель «Текст»",
+          "uk": "Панель «Текст»",
+          "pl": "Panel Tekst"
+        },
+        "short": {
+          "en": "One panel that holds every text module: subtitles, styles and more",
+          "ru": "Одна панель для всех текстовых модулей: сабы, стили и другое",
+          "uk": "Одна панель для всіх текстових модулів: субтитри, стилі та інше",
+          "pl": "Jeden panel na wszystkie moduły tekstowe: napisy, style i więcej"
+        },
+        "features": {
+          "en": [
+            "Install only the modules you need",
+            "One window in Adobe instead of several"
+          ],
+          "ru": [
+            "Ставишь только нужные модули",
+            "Одно окно в Adobe вместо нескольких"
+          ],
+          "uk": [
+            "Ставиш лише потрібні модулі",
+            "Одне вікно в Adobe замість кількох"
+          ],
+          "pl": [
+            "Instalujesz tylko potrzebne moduły",
+            "Jedno okno w Adobe zamiast kilku"
+          ]
+        }
+      }
+    },
+    {
+      "id": "stylebear",
+      "name": "imkruz Style",
+      "category": "text",
+      "kind": "module",
+      "shell": "bear-text",
+      "status": "planned",
+      "version": "0.1.0",
+      "hosts": [
+        "PPRO",
+        "AEFT"
+      ],
+      "about": "Стили, шрифты, пресеты Sapphire и Deep Glow, шаблоны как в CapCut",
+      "install_dir": "${HUB}/modules/stylebear",
+      "requires": [
+        "bear-text"
+      ],
+      "store": {
+        "adobe_name": "Text Style — imkruz",
+        "preview": "styles",
+        "title": {
+          "en": "Text styles",
+          "ru": "Стили текста",
+          "uk": "Стилі тексту",
+          "pl": "Style tekstu"
+        },
+        "short": {
+          "en": "CapCut-like presets, fonts and glow effects for any text",
+          "ru": "Пресеты как в CapCut, шрифты и свечения для любого текста",
+          "uk": "Пресети як у CapCut, шрифти та світіння для будь-якого тексту",
+          "pl": "Presety jak w CapCut, fonty i poświaty dla każdego tekstu"
+        },
+        "features": {
+          "en": [
+            "Presets with and without Sapphire and Deep Glow",
+            "Free commercial fonts included"
+          ],
+          "ru": [
+            "Пресеты с Sapphire и Deep Glow и без них",
+            "Бесплатные шрифты для коммерции в комплекте"
+          ],
+          "uk": [
+            "Пресети з Sapphire і Deep Glow та без них",
+            "Безкоштовні шрифти для комерції в комплекті"
+          ],
+          "pl": [
+            "Presety z Sapphire i Deep Glow oraz bez nich",
+            "Darmowe fonty do użytku komercyjnego w zestawie"
+          ]
+        },
+        "optional": [
+          "Sapphire",
+          "Deep Glow 2"
+        ]
+      }
+    }
+  ]
+}

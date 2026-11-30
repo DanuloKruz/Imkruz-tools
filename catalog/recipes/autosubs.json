@@ -1,0 +1,19 @@
+{
+  "id": "autosubs", "name": "AutoSubs (распознавание речи)", "shared": true, "keep_on_remove": true,
+  "about": "Отдельная программа © Tom Moroney, MIT. Ставится с её официального GitHub.",
+  "steps": [
+    { "op": "find", "set": "AUTOSUBS_EXE", "skip_rest_if_found": true,
+      "candidates": ["${LOCALAPPDATA}/AutoSubs/autosubs.exe", "${LOCALAPPDATA}/AutoSubs/AutoSubs.exe",
+                     "${LOCALAPPDATA}/Programs/AutoSubs/autosubs.exe", "${PROGRAMFILES}/AutoSubs/autosubs.exe",
+                     "${PROGRAMFILES}/AutoSubs/AutoSubs.exe"], "path_name": "autosubs" },
+    { "op": "download", "url": "https://github.com/tmoroney/auto-subs/releases/latest/download/AutoSubs-windows-x86_64.exe",
+      "to": "${TEMP}/AutoSubs-setup.exe", "label": "AutoSubs" },
+    { "op": "run", "exe": "${TEMP}/AutoSubs-setup.exe", "args": ["/S"], "label": "Тихая установка AutoSubs" },
+    { "op": "find", "set": "AUTOSUBS_EXE", "required": true, "retry_secs": 30,
+      "candidates": ["${LOCALAPPDATA}/AutoSubs/autosubs.exe", "${LOCALAPPDATA}/AutoSubs/AutoSubs.exe",
+                     "${LOCALAPPDATA}/Programs/AutoSubs/autosubs.exe", "${PROGRAMFILES}/AutoSubs/autosubs.exe",
+                     "${PROGRAMFILES}/AutoSubs/AutoSubs.exe"], "path_name": "autosubs" },
+    { "op": "delete", "path": "${TEMP}/AutoSubs-setup.exe" },
+    { "op": "config", "set": { "autosubs": "${AUTOSUBS_EXE}" } }
+  ]
+}

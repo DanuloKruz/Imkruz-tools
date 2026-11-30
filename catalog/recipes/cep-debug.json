@@ -1,0 +1,7 @@
+{
+  "id": "cep-debug", "name": "Разрешение панелей Adobe", "shared": true,
+  "about": "Разрешает Adobe 2020–2027 загружать неподписанные панели (уйдёт, когда будет подписанный .zxp)",
+  "steps": [
+    { "op": "registry", "hive": "HKCU", "key": "Software\\Adobe\\CSXS.{9..14}", "name": "PlayerDebugMode", "value": "1" }
+  ]
+}
