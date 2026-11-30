@@ -46,7 +46,7 @@
       "source": {
         "type": "zip",
         "url": "https://raw.githubusercontent.com/DanuloKruz/Imkruz-tools/main/packages/subbear/subbear-2.1.0.zip",
-        "sha256": "316e6e0873e247b37c692fa6a6e817693e6fd403e25a88a1ea0d8fd8bab73aad"
+        "sha256": "69a00b5f2775bf4e1b43cd1d9a4e862f2c23df9af6254fc17941ef9e9358caac"
       },
       "install_dir": "${CEP_EXT}/SubBear",
       "requires": [
