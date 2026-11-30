@@ -1,6 +1,11 @@
 {
-  "version": "0.2.0",
+  "version": "0.2.1",
   "url": "https://raw.githubusercontent.com/DanuloKruz/Imkruz-tools/main/hub/imkruz-Hub-setup.exe",
-  "sha256": "7b50a34ffc200e7f0c689bb449be4366c0ae9cefa0ff7e54d64cfe412e07bf1a",
-  "notes": {}
+  "sha256": "a1f93f338413ff7161fdcdb5bfcd17cfd91b06621b68b261229c1118965cf19d",
+  "notes": {
+    "en": "More reliable downloads: works behind proxies and antivirus HTTPS scanning.",
+    "ru": "Надёжнее скачивание: работает через прокси и с антивирусами, которые проверяют HTTPS.",
+    "uk": "Надійніше завантаження: працює через проксі та з антивірусами, що перевіряють HTTPS.",
+    "pl": "Pewniejsze pobieranie: działa przez proxy i z antywirusami skanującymi HTTPS."
+  }
 }

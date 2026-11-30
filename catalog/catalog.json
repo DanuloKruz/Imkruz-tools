@@ -2,8 +2,14 @@
   "schema": 1,
   "hub": {
     "name": "imkruz Hub",
-    "version": "0.2.0",
-    "feed": "https://raw.githubusercontent.com/DanuloKruz/Imkruz-tools/main/"
+    "version": "0.2.1",
+    "feed": "https://raw.githubusercontent.com/DanuloKruz/Imkruz-tools/main/",
+    "release_notes": {
+      "en": "More reliable downloads: works behind proxies and antivirus HTTPS scanning.",
+      "ru": "Надёжнее скачивание: работает через прокси и с антивирусами, которые проверяют HTTPS.",
+      "uk": "Надійніше завантаження: працює через проксі та з антивірусами, що перевіряють HTTPS.",
+      "pl": "Pewniejsze pobieranie: działa przez proxy i z antywirusami skanującymi HTTPS."
+    }
   },
   "categories": [
     {
